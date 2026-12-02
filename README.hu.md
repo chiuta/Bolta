@@ -70,7 +70,7 @@ Egyetlen `index.html` fájl (≈ 575 KiB), külső függvénytárak és külső 
 A beágyazott csillagászati kód az `fff-kit`-ből származik (források és licencek: `fff-kit/THIRD-PARTY.md`):
 
 - **VSOP87D** (Bretagnon & Francou 1988; CDS VI/81), az `astronomia` (Sonia Keys, commenthol) segítségével kivonva — szabad tudományos adatok; MIT csomagolás.
-- **ELP/MPP02** (Chapront & Francou 2002) és a **Meeus**-táblázatok (*Astronomical Algorithms*, 2. kiad.: Hold, nutáció, Plútó) — hivatkozással ellátott numerikus együtthatók; átírás az `astronomia`-ból (MIT).
+- **ELP/MPP02** (Chapront & Francou 2002) és a **Meeus**-táblázatok (*Astronomical Algorithms*, 2. kiad.: Hold, nutáció, Plútó) — hivatkozással ellátott numerikus együtthatók; átírás az `astronomia`-ból (Apache-2.0).
 - **ΔT:** Espenak–Meeus-polinomok (NASA TP-2006-214141, nyilvános) és az IERS 1973–2027 táblázata (nyilvános adatok).
 - **Csillagkatalógus:** Hipparcos, az új redukció (van Leeuwen 2007; ESA — nyilvános adatok), a `hipparcos-catalog` (MIT) útján; V, B−V, megnevezések, csillagkép-ábrák a **d3-celestial**-ból (Olaf Frohn, BSD-3-Clause), amely az XHIP-ből és az IAU WGSN listájából származik.
 - A csillagképek román nevei szokásosak/javasoltak, **nem hivatalos nómenklatúra**.

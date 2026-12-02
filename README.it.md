@@ -70,7 +70,7 @@ Un unico file `index.html` (≈ 575 KiB), senza librerie né font esterni. I mod
 Il codice astronomico incorporato proviene da `fff-kit` (fonti e licenze in `fff-kit/THIRD-PARTY.md`):
 
 - **VSOP87D** (Bretagnon & Francou 1988; CDS VI/81), estratto tramite `astronomia` (Sonia Keys, commenthol) — dati scientifici liberi; confezionamento MIT.
-- **ELP/MPP02** (Chapront & Francou 2002) e le tabelle di **Meeus** (*Astronomical Algorithms*, 2ª ed.: Luna, nutazione, Plutone) — coefficienti numerici con citazione; trascrizione da `astronomia` (MIT).
+- **ELP/MPP02** (Chapront & Francou 2002) e le tabelle di **Meeus** (*Astronomical Algorithms*, 2ª ed.: Luna, nutazione, Plutone) — coefficienti numerici con citazione; trascrizione da `astronomia` (Apache-2.0).
 - **ΔT:** polinomi di Espenak–Meeus (NASA TP-2006-214141, pubblico) e tabella IERS 1973–2027 (dati pubblici).
 - **Catalogo stellare:** Hipparcos, nuova riduzione (van Leeuwen 2007; ESA — dati pubblici), tramite `hipparcos-catalog` (MIT); V, B−V, denominazioni, figure delle costellazioni da **d3-celestial** (Olaf Frohn, BSD-3-Clause), derivato da XHIP e dall'elenco WGSN della IAU.
 - I nomi rumeni delle costellazioni sono d'uso comune/proposti, **non una nomenclatura ufficiale**.

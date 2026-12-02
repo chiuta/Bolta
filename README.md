@@ -78,7 +78,7 @@ A single `index.html` file (≈ 575 KiB), with no external libraries or external
 The embedded astronomical code comes from `fff-kit` (sources and licenses in `fff-kit/THIRD-PARTY.md`):
 
 - **VSOP87D** (Bretagnon & Francou 1988; CDS VI/81), extracted through `astronomia` (Sonia Keys, commenthol) — free scientific data; MIT packaging.
-- **ELP/MPP02** (Chapront & Francou 2002) and the **Meeus** tables (*Astronomical Algorithms*, 2nd ed.: Moon, nutation, Pluto) — numeric coefficients with citation; transcription from `astronomia` (MIT).
+- **ELP/MPP02** (Chapront & Francou 2002) and the **Meeus** tables (*Astronomical Algorithms*, 2nd ed.: Moon, nutation, Pluto) — numeric coefficients with citation; transcription from `astronomia` (Apache-2.0).
 - **ΔT:** Espenak–Meeus polynomials (NASA TP-2006-214141, public) and the IERS table 1973–2027 (public data).
 - **Star catalogue:** Hipparcos, the new reduction (van Leeuwen 2007; ESA — public data), through `hipparcos-catalog` (MIT); V, B−V, designations, constellation figures from **d3-celestial** (Olaf Frohn, BSD-3-Clause), derived from XHIP and the IAU WGSN list.
 - The Romanian names of the constellations are customary/proposed, **not an official nomenclature**.

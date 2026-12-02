@@ -78,7 +78,7 @@ Un singur fișier `index.html` (≈ 575 KiB), fără biblioteci externe sau font
 Codul astronomic embedded provine din `fff-kit` (surse și licențe în `fff-kit/THIRD-PARTY.md`):
 
 - **VSOP87D** (Bretagnon & Francou 1988; CDS VI/81), extrase prin `astronomia` (Sonia Keys, commenthol) — date științifice libere; ambalare MIT.
-- **ELP/MPP02** (Chapront & Francou 2002) și tabelele **Meeus** (*Astronomical Algorithms*, ed. 2: Luna, nutație, Pluto) — coeficienți numerici cu citare; transcriere din `astronomia` (MIT).
+- **ELP/MPP02** (Chapront & Francou 2002) și tabelele **Meeus** (*Astronomical Algorithms*, ed. 2: Luna, nutație, Pluto) — coeficienți numerici cu citare; transcriere din `astronomia` (Apache-2.0).
 - **ΔT:** polinoame Espenak–Meeus (NASA TP-2006-214141, public) și tabel IERS 1973–2027 (date publice).
 - **Catalog stelar:** Hipparcos, noua reducere (van Leeuwen 2007; ESA — date publice), prin `hipparcos-catalog` (MIT); V, B−V, denumiri, figurile constelațiilor din **d3-celestial** (Olaf Frohn, BSD-3-Clause), derivat din XHIP și lista IAU WGSN.
 - Denumirile românești ale constelațiilor sunt uzuale/propuse, **nu o nomenclatură oficială**.
