@@ -124,7 +124,7 @@ A felület 8 nyelvű: román (alapértelmezett) és angol, a szerző írta; a fr
 
 ## Licenc
 
-MIT — lásd a `LICENSE` fájlt a tároló gyökerében. A harmadik felek komponensei a saját licenceik alatt maradnak, amelyeket fentebb soroltunk fel.
+Apache-2.0 — lásd a `LICENSE` fájlt a tároló gyökerében. A harmadik felek komponensei a saját licenceik alatt maradnak, amelyeket fentebb soroltunk fel.
 
 ## Előzmények
 

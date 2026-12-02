@@ -124,7 +124,7 @@ Die Oberfläche hat 8 Sprachen: Rumänisch (Standard) und Englisch, vom Autor ge
 
 ## Lizenz
 
-MIT — siehe Datei `LICENSE` im Stammverzeichnis des Repositorys. Die Komponenten Dritter bleiben unter ihren eigenen Lizenzen, oben aufgeführt.
+Apache-2.0 — siehe Datei `LICENSE` im Stammverzeichnis des Repositorys. Die Komponenten Dritter bleiben unter ihren eigenen Lizenzen, oben aufgeführt.
 
 ## Verlauf
 

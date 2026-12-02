@@ -124,7 +124,7 @@ La interfaz tiene 8 idiomas: rumano (por defecto) e inglés, escritos por el aut
 
 ## Licencia
 
-MIT — consulta el archivo `LICENSE` en la raíz del repositorio. Los componentes de terceros siguen bajo sus propias licencias, enumeradas arriba.
+Apache-2.0 — consulta el archivo `LICENSE` en la raíz del repositorio. Los componentes de terceros siguen bajo sus propias licencias, enumeradas arriba.
 
 ## Historial
 

@@ -124,7 +124,7 @@ L'interface compte 8 langues : le roumain (par défaut) et l'anglais, rédigés 
 
 ## Licence
 
-MIT — voir le fichier `LICENSE` à la racine du dépôt. Les composants tiers restent sous leurs propres licences, énumérées ci-dessus.
+Apache-2.0 — voir le fichier `LICENSE` à la racine du dépôt. Les composants tiers restent sous leurs propres licences, énumérées ci-dessus.
 
 ## Historique
 

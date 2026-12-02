@@ -132,7 +132,7 @@ The interface has 8 languages: Romanian (default) and English, written by the au
 
 ## License
 
-MIT — see the `LICENSE` file at the root of the repository. The third-party components remain under their own licenses, listed above.
+Apache-2.0 — see the `LICENSE` file at the root of the repository. The third-party components remain under their own licenses, listed above.
 
 ## History
 

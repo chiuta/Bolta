@@ -124,7 +124,7 @@ L'interfaccia ha 8 lingue: rumeno (predefinita) e inglese, scritte dall'autore; 
 
 ## Licenza
 
-MIT — vedi il file `LICENSE` nella radice del repository. I componenti di terzi restano sotto le proprie licenze, elencate sopra.
+Apache-2.0 — vedi il file `LICENSE` nella radice del repository. I componenti di terzi restano sotto le proprie licenze, elencate sopra.
 
 ## Cronologia
 

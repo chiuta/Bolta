@@ -132,7 +132,7 @@ Interfața are 8 limbi: română (implicită) și engleză, scrise de autor; fra
 
 ## Licență
 
-MIT — vezi fișierul `LICENSE` din rădăcina depozitului. Componentele terțe rămân sub licențele lor, enumerate mai sus.
+Apache-2.0 — vezi fișierul `LICENSE` din rădăcina depozitului. Componentele terțe rămân sub licențele lor, enumerate mai sus.
 
 ## Istoric
 
