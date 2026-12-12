@@ -14,8 +14,8 @@
     "localStorage"
   ],
   "storageKeys": [],
-  "sizeBytes": 1391326,
-  "sha256": "8e938dbf84f50763911b9094ff862ea70161363056c1bdbf7dc189446d260b34",
+  "sizeBytes": 1393039,
+  "sha256": "1ba790e1fcaf3d438ab9536876545d3c59634a4d32f4a41475488194995c50ed",
   "csp": {
     "present": true,
     "directives": {
