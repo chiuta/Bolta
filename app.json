@@ -14,13 +14,13 @@
     "localStorage"
   ],
   "storageKeys": [],
-  "sizeBytes": 1427092,
-  "sha256": "b072df8c4fe575d217be7ddd886d45cb6421bc919b84dd9411694b782949cbb3",
+  "sizeBytes": 1429530,
+  "sha256": "894cb08f530edb8e1dd07fea0adeb21e5e6584e597eb4c585ca11fd8034e77bc",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×16",
+      "script-src": "sha256×17",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "media-src": "data: blob:",
