@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "bolta",
   "name": "Bolta — planetariu offline",
-  "version": "2.5.5",
-  "updated": "2026-12-13",
+  "version": "2.6.0",
+  "updated": "2026-12-26",
   "description": "Bolta: planetariu offline pentru orice loc și moment — cer proiectat, constelații, Soare, Lună, planete, evenimente apropiate și eclipsa totală din 2 august 2027.",
   "egress": [],
   "permissions": [
@@ -14,8 +14,8 @@
     "localStorage"
   ],
   "storageKeys": [],
-  "sizeBytes": 1429523,
-  "sha256": "9902f61b208647a3805344d1c6e6b2fcf6c54e7013e1bcf6d020152ca1ee55d5",
+  "sizeBytes": 1435203,
+  "sha256": "fd1cd81f8686bcfc9b49af1b1189ec50834dd15431b817a6e8dd88ce9a26dede",
   "csp": {
     "present": true,
     "directives": {
