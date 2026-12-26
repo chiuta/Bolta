@@ -67,7 +67,7 @@ test('încărcare: fără erori, CSP valid, meta, fără handlere inline / eval 
   ok(!/\beval\s*\(|new Function\s*\(/.test(html.replace(/\/\*[\s\S]*?\*\//g, '')), 'eval / new Function');
   ok(!/https?:\/\/[^\s"'<>)]*\.(js|css|png|woff2?)/i.test(html.replace(/"https?:\/\/(www\.w3\.org|[^"]*)"/g, '')), 'resurse externe');
   for (const n of ['application-version', 'last-updated', 'description']) ok(new RegExp(`<meta name="${n}" content="[^"]+"`).test(html), 'meta ' + n);
-  ok(!/manifest|serviceWorker/i.test(html.replace(/<!--fff:pwa:start[\s\S]*?<!--fff:pwa:end-->/g,'').replace(/<!--fff:kit:start[\s\S]*?<!--fff:kit:end-->/g,'').replace(/<script[^>]*id="fff-info"[\s\S]*?<\/script>/,'').replace(/(manifest|worker)-src [^;]*/g,'')), 'manifest / SW (în afara blocurilor kit/PWA)');
+  ok(!/manifest|serviceWorker/i.test(html.replace(/<!--fff:pwa:start[\s\S]*?<!--fff:pwa:end-->/g,'').replace(/<!--fff:kit:start[\s\S]*?<!--fff:kit:end-->/g,'').replace(/<script[^>]*id="fff-info"[\s\S]*?<\/script>/,'').replace(/<script id="fff-upd">[\s\S]*?<\/script>/,'').replace(/(manifest|worker)-src [^;]*/g,'')), 'manifest / SW (în afara blocurilor kit/PWA și a anunțului de actualizare)');
   ok(!/cnred/i.test(html), 'CNRED');
   const p = await newPage();
   const APPJ = JSON.parse(fs.readFileSync(path.resolve(HERE, '..', 'app.json'), 'utf8'));
@@ -507,15 +507,20 @@ test('randare: Luna (fază desenată corect), Soarele, planete, pământul; pixe
   report.luna_pixeli = {plina: res.full.tot, pătrar: res.first.tot, noua: res.new.tot};
   await close(p);
 });
-test('performanță: randare cu 1627 stele (cadre/s măsurate în Chromium headless)', async () => {
+test('performanță: randare cu 1627 stele (timp de procesor și cadre/s în Chromium headless)', async () => {
   const p = await newPage(); await p.evaluate(() => { const b = window.__bolta; b.S.opts.full = true; b.S.opts.constLines = true; b.S.opts.constNames = true; b.S.opts.starNames = true; b.S.opts.mw = true; });
-  const runs = []; for (let i = 0; i < 3; i++) runs.push(await p.evaluate(() => window.__bolta.bench(200)));
-  runs.sort((a, b) => a.frame.p50 - b.frame.p50); const r = runs[1]; // seria mediană (mașina de test e partajată: valorile variază)
-  const fps = 1000 / r.frame.p50; report.performanta = {stele: r.stars, cadru_ms_mediana: +r.frame.p50.toFixed(2), cadru_ms_mediu: +r.frame.mean.toFixed(2), cadru_ms_p95: +r.frame.p95.toFixed(2), update_ms: +r.update.mean.toFixed(2), render_ms: +r.render.mean.toFixed(2), fps_pe_mediana: +fps.toFixed(0), serii: runs.map(x => +x.frame.p50.toFixed(2)), canvas: r.canvas, mediu: 'Chromium headless, randare software, calculator partajat'};
-  eq(r.stars, 1627, 'stele'); ok(r.frame.p50 < 16.7, `cadru (mediană) ${r.frame.p50.toFixed(1)} ms (țintă < 16,7 ms pentru 60 fps)`);
+  // ținta se verifică pe timpul de procesor al firului principal: ceasul de perete depinde de cât de încărcată e mașina de test (valorile lui rămân în raport)
+  const cdp = await p._ctx.newCDPSession(p); await cdp.send('Performance.enable', {timeDomain: 'threadTicks'});
+  const cpu = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'TaskDuration').value * 1000;
+  const runs = []; for (let i = 0; i < 3; i++) { const c0 = await cpu(); const x = await p.evaluate(() => window.__bolta.bench(200)); x.cpu = (await cpu() - c0) / x.n; runs.push(x); }
+  runs.sort((a, b) => a.cpu - b.cpu); const r = runs[1]; // seria mediană
+  const fps = 1000 / r.frame.p50; report.performanta = {stele: r.stars, cadru_ms_procesor: +r.cpu.toFixed(2), cadru_ms_mediana: +r.frame.p50.toFixed(2), cadru_ms_mediu: +r.frame.mean.toFixed(2), cadru_ms_p95: +r.frame.p95.toFixed(2), update_ms: +r.update.mean.toFixed(2), render_ms: +r.render.mean.toFixed(2), fps_pe_mediana: +fps.toFixed(0), serii_procesor: runs.map(x => +x.cpu.toFixed(2)), serii: runs.map(x => +x.frame.p50.toFixed(2)), canvas: r.canvas, mediu: 'Chromium headless, randare software, calculator partajat'};
+  eq(r.stars, 1627, 'stele'); ok(r.cpu > 0 && r.cpu < 16.7, `cadru (timp de procesor) ${r.cpu.toFixed(1)} ms (țintă < 16,7 ms pentru 60 fps)`);
   // rAF real, cu animație
-  const rafFps = await p.evaluate(() => new Promise(res => { const b = window.__bolta; b.S.speed = 3600; b.S.playing = true; let n = 0; const t0 = performance.now(); const f = () => { n++; b.FR.dirty = true; b.requestRender(); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else { b.S.playing = false; res(n / ((performance.now() - t0) / 1000)); } }; requestAnimationFrame(f); }));
-  report.performanta.fps_raf_headless = +rafFps.toFixed(0); ok(rafFps > 25, 'rAF fps ' + rafFps);
+  const c0 = await cpu();
+  const raf = await p.evaluate(() => new Promise(res => { const b = window.__bolta; b.S.speed = 3600; b.S.playing = true; let n = 0; const t0 = performance.now(); const f = () => { n++; b.FR.dirty = true; b.requestRender(); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else { b.S.playing = false; res({n, fps: n / ((performance.now() - t0) / 1000)}); } }; requestAnimationFrame(f); }));
+  const rafCpu = (await cpu() - c0) / raf.n;
+  report.performanta.fps_raf_headless = +raf.fps.toFixed(0); report.performanta.raf_ms_procesor = +rafCpu.toFixed(2); ok(raf.n > 3 && rafCpu > 0 && rafCpu < 40, `rAF: ${raf.n} cadre, ${rafCpu.toFixed(1)} ms procesor/cadru (țintă < 40 ms pentru 25 fps)`);
   await close(p);
 });
 test('captură de verificare: cerul se desenează (fișier nenul)', async () => {
